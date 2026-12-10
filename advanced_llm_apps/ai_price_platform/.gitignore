@@ -1,0 +1,7 @@
+# base SQLite générée au premier lancement
+server/aiprice.db
+server/aiprice.db-wal
+server/aiprice.db-shm
+__pycache__/
+.pytest_cache/
+.venv/

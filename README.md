@@ -91,6 +91,7 @@ streamlit run travel_agent.py
 *Standalone web apps, creative tools, browser extensions, and agent playbooks for everyday workflows.*
 
 *   [✏️ ExcaliFlow - Hand-Drawn Diagrams with Live Animated Flows & MCP App](advanced_llm_apps/excaliflow/) - Sketch system architectures and AI agent workflows as a standalone studio or an interactive MCP App for MCP Apps–compatible clients
+*   [📈 AiPrice - Unified Executive BI & AI Agent Cockpit](advanced_llm_apps/ai_price_platform/) - A single dark cockpit where revenue analytics, finance, ad performance and AI agent execution share one database, one RBAC and one kill switch
 *   [🪡 Needle - A New Way to Find](advanced_llm_apps/needle/) - Search webpages by meaning and highlight the strongest source sentence, using a Chrome extension powered by TypeSafe Jev
 *   [🌀 Ripple - Change One Thing, Find What Else Needs to Change](advanced_llm_apps/ripple/) - Find related inconsistencies and suggested fixes as you edit a Google Doc, using TypeSafe Jev and Gemini
 *   [📺 Take Back Your TV](advanced_llm_apps/take-back-your-tv/) - Give a coding agent one file and it swaps your smart TV's ad-filled home screen for your own photos

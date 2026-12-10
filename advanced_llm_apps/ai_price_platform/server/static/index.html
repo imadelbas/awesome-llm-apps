@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AiPrice — Pilotage unifié V1+V2</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">A</div>
+      <div><b>AiPrice</b><small>Unified cockpit</small></div>
+    </div>
+    <div class="nav-group">Pilotage</div>
+    <div class="nav-item" data-route="dashboard"><span class="ico">◈</span>Tableau de bord</div>
+    <div class="nav-item" data-route="analytics"><span class="ico">▤</span>Analytique revenus</div>
+    <div class="nav-item" data-route="finance"><span class="ico">€</span>Centre financier</div>
+    <div class="nav-item" data-route="ads"><span class="ico">◎</span>Publicité</div>
+    <div class="nav-item" data-route="bi"><span class="ico">✦</span>Business Intelligence</div>
+    <div class="nav-group">Business</div>
+    <div class="nav-item" data-route="stores"><span class="ico">▦</span>Magasins &amp; marques</div>
+    <div class="nav-item" data-route="operations"><span class="ico">▣</span>Opérations</div>
+    <div class="nav-item" data-route="integrations"><span class="ico">⇄</span>Intégrations</div>
+    <div class="nav-item" data-route="reports"><span class="ico">▧</span>Reporting</div>
+    <div class="nav-group">Exécution IA</div>
+    <div class="nav-item" data-route="agents"><span class="ico">◆</span>Agents IA</div>
+    <div class="nav-item" data-route="missions"><span class="ico">➤</span>Mission Control</div>
+    <div class="nav-item" data-route="workflows"><span class="ico">⠿</span>Automatisation</div>
+    <div class="nav-group">Gouvernance</div>
+    <div class="nav-item" data-route="approvals"><span class="ico">✓</span>Approbations<span class="badge" id="nav-approvals" hidden>0</span></div>
+    <div class="nav-item" data-route="team"><span class="ico">☺</span>Équipe &amp; RBAC</div>
+    <div class="nav-item" data-route="audit"><span class="ico">▤</span>Journal d'audit</div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="btn sm ghost" id="menu-btn" style="display:none">☰</button>
+      <div>
+        <h1 id="page-title">Tableau de bord</h1>
+        <div class="sub" id="page-sub">Vue consolidée V1 + V2</div>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn sm" id="filters-btn" title="Filtres globaux (période, magasin, marque, canal)">⚙ Filtres</button>
+      <div id="global-filters" class="row"></div>
+      <div class="env-pill prod" id="env-pill" title="Basculer production / simulation"><span class="dot"></span><span id="env-label">Production</span></div>
+      <button class="btn sm danger" id="kill-btn">Kill switch</button>
+      <select id="user-select" title="Utilisateur courant (RBAC)"></select>
+    </header>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<div class="cmdbar" id="cmdbar">
+  <div class="cmd-sugg">
+    <span class="chip">Pourquoi le CA a-t-il baissé cette semaine ?</span>
+    <span class="chip">Quel magasin est le plus rentable ?</span>
+    <span class="chip">Prévision de CA sur 2 semaines</span>
+    <span class="chip">Stock à risque</span>
+  </div>
+  <form id="cmd-form">
+    <span class="mono" style="color:var(--accent)">✦</span>
+    <input id="cmd-input" placeholder="Demandez à l'analyste IA… (⌘K)" autocomplete="off">
+    <span class="hint">⌘K</span>
+    <button class="btn primary sm" type="submit">Analyser</button>
+  </form>
+  <div class="cmd-results" id="cmd-results"></div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="modal" id="modal"></div>
+<div class="toasts" id="toasts"></div>
+<div class="tip" id="tip"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
