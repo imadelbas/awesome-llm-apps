@@ -334,3 +334,47 @@ CREATE INDEX IF NOT EXISTS idx_ad_metrics_env_day ON ad_metrics (env, day DESC);
 CREATE INDEX IF NOT EXISTS idx_integration_logs_int ON integration_logs (integration_id, at DESC);
 CREATE INDEX IF NOT EXISTS idx_audit_env ON audit_log (env, at DESC);
 CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions (user_id);
+
+-- ---------------------------------------------------------------------------
+-- Espace de travail : paramètres de VOTRE entreprise et KPI du cockpit.
+-- Un enregistrement par environnement ; aucune donnée métier ici, seulement
+-- des paramètres saisis par l'utilisateur (coûts fixes, objectifs, trésorerie).
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS workspace (
+  env                 text PRIMARY KEY CHECK (env IN ('prod','sim')),
+  name                text NOT NULL DEFAULT 'Mon entreprise',
+  currency            text NOT NULL DEFAULT 'EUR',
+  monthly_fixed_costs numeric(14,2) NOT NULL DEFAULT 0,
+  target_margin_pct   numeric(6,2) NOT NULL DEFAULT 30,
+  target_roas         numeric(8,2) NOT NULL DEFAULT 3,
+  cash_balance        numeric(14,2) NOT NULL DEFAULT 0,
+  updated_by          text,
+  updated_at          timestamptz NOT NULL DEFAULT now()
+);
+
+-- KPI affichés, dans l'ordre choisi. `target` = objectif optionnel de la tuile.
+CREATE TABLE IF NOT EXISTS kpi_prefs (
+  env      text NOT NULL,
+  key      text NOT NULL,
+  position int NOT NULL,
+  target   numeric(14,2),
+  PRIMARY KEY (env, key)
+);
+
+-- Journal des imports de données réelles (CSV) — traçabilité obligatoire.
+CREATE TABLE IF NOT EXISTS imports (
+  id          text PRIMARY KEY,
+  env         text NOT NULL,
+  store_id    text NOT NULL REFERENCES stores(id) ON DELETE CASCADE,
+  file_name   text,
+  rows        int NOT NULL DEFAULT 0,
+  orders      int NOT NULL DEFAULT 0,
+  inserted    int NOT NULL DEFAULT 0,
+  updated     int NOT NULL DEFAULT 0,
+  skipped     int NOT NULL DEFAULT 0,
+  issues      jsonb NOT NULL DEFAULT '[]',
+  created_by  text NOT NULL,
+  created_at  timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_imports_env ON imports (env, created_at DESC);

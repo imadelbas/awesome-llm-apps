@@ -52,6 +52,13 @@ export async function pageCtx(
 ): Promise<PageCtx> {
   const user = await currentUser();
   if (!user) redirect('/login');
+  // Première visite d'un compte : schéma + démo garantis avant tout rendu.
+  if (module !== 'login') {
+    const { migrate } = await import('./db');
+    const { seedDemo } = await import('./seed');
+    await migrate();
+    await seedDemo(false);
+  }
   if (!can(user.role, module)) {
     // Refus explicite (pages) — la trace d'audit est écrite par la route API
     // équivalente et ici aussi, pour ne jamais perdre la tentative.

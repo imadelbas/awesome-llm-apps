@@ -82,6 +82,8 @@ export function resolvePeriod(f: Filters, today = new Date()): PeriodRange {
 export function whereSales(f: Filters, start: string, end: string, alias = 'o'): { sql: string; params: unknown[] } {
   const params: unknown[] = [f.env, start, end];
   const clauses = [`${alias}.env = $1`, `${alias}.created_at >= $2::date`, `${alias}.created_at < ($3::date + interval '1 day')`];
+  // Les commandes annulées ne sont jamais comptées dans un chiffre d'affaires.
+  clauses.push(`${alias}.status <> 'cancelled'`);
   if (f.stores?.length) { params.push(f.stores); clauses.push(`${alias}.store_id = ANY($${params.length}::text[])`); }
   if (f.channels?.length) { params.push(f.channels); clauses.push(`${alias}.channel = ANY($${params.length}::text[])`); }
   if (f.source === 'connector' || f.source === 'demo') {

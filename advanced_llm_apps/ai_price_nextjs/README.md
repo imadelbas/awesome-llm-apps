@@ -6,6 +6,31 @@ dans `../ai_price_platform/` reste la référence fonctionnelle ; cette version 
 l'identité visuelle sombre, les 15 modules du cockpit et le modèle de données, mais remplace
 toutes les données simulées par des appels HTTP réels et des synchronisations incrémentales.
 
+## Mon cockpit (usage réel en entreprise)
+
+Au-delà du tableau de bord de démonstration, l'entrée **★ Mon cockpit** est faite pour
+piloter votre entreprise avec vos chiffres :
+
+- **Vos paramètres** — nom de l'entreprise, coûts fixes mensuels, trésorerie disponible,
+  objectifs de marge et de ROAS (enregistrés en base, journalisés dans l'audit).
+- **Vos KPI** — choisissez jusqu'à 6 indicateurs parmi 14, dans l'ordre voulu, avec un
+  objectif chiffré par indicateur ; l'écart à l'objectif est affiché en pourcentage.
+- **Santé financière** — marge de contribution (marge brute − publicité), seuil de
+  rentabilité sur la période, CA/jour nécessaire, résultat opérationnel et runway
+  (trésorerie ÷ brûlage mensuel). Sans coûts fixes ni trésorerie renseignés, ces
+  indicateurs restent « à compléter » — ils ne sont jamais estimés.
+- **Traçabilité de l'origine** — le bloc « D'où viennent vos chiffres » sépare les
+  données réelles des données de démonstration, avec le périmètre affiché sous les KPI.
+- **Import de vos données** — page **Import de données** : CSV de commandes ou de
+  catalogue (Shopify, WooCommerce, Stripe, Excel). L'analyse est obligatoire avant
+  l'écriture : colonnes reconnues, aperçu des lignes interprétées, lignes rejetées avec
+  leur motif. Les commandes importées sont marquées « réelles » et ne modifient jamais
+  la démo ; réimporter un fichier met à jour sans dupliquer.
+
+Colonnes minimales pour les commandes : `Numéro de commande`, `Date`, `Total encaissé`
+(les en-têtes anglais sont acceptés). Ajoutez `Coût unitaire` pour obtenir des marges
+réelles ; sans lui, la marge vaut 0 € et le cockpit l'indique.
+
 ## Ce qui est réellement implémenté
 
 | Domaine | Détail |
@@ -20,6 +45,7 @@ toutes les données simulées par des appels HTTP réels et des synchronisations
 | **Kill switch** | Interrupteur global persisté ; toute exécution d'agent ou de workflow renvoie **HTTP 423** tant qu'il est actif (`app/api/kill-switch`). |
 | **Approbations** | Actions sensibles (changement de budget, publication, suppression) mises en attente ; une approbation ne peut être rejouée (consommation atomique, testé). |
 | **Simulation** | L'environnement `sim` est un espace de données totalement séparé (`env` sur chaque table). Aucune agrégation ne mélange `prod` et `sim`. |
+| **Espace de travail** | Paramètres d'entreprise (coûts fixes, trésorerie, objectifs), KPI sélectionnés et objectifs par KPI, calculs de seuil de rentabilité / runway, journal des imports CSV. |
 | **Analyste IA** | Réponses construites **uniquement** à partir de requêtes SQL sur les métriques réelles ; chaque réponse cite ses sources et refuse d'inventer un chiffre (`lib/analyst.ts`). |
 
 ## Démarrage

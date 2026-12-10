@@ -10,6 +10,7 @@ export const NAV = [
   {
     group: 'Pilotage',
     items: [
+      { href: '/mon-cockpit', label: 'Mon cockpit', ico: '★', module: 'dashboard' },
       { href: '/dashboard', label: 'Tableau de bord', ico: '◈', module: 'dashboard' },
       { href: '/analytics', label: 'Analytique revenus', ico: '▤', module: 'analytics' },
       { href: '/finance', label: 'Centre financier', ico: '€', module: 'finance' },
@@ -23,6 +24,7 @@ export const NAV = [
       { href: '/stores', label: 'Magasins & marques', ico: '▦', module: 'dashboard' },
       { href: '/operations', label: 'Opérations', ico: '▣', module: 'operations' },
       { href: '/integrations', label: 'Intégrations', ico: '⇄', module: 'integrations' },
+      { href: '/import', label: 'Import de données', ico: '⭱', module: 'integrations' },
       { href: '/reports', label: 'Reporting', ico: '▧', module: 'reports' },
     ],
   },

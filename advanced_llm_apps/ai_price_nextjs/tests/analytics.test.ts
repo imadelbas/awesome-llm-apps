@@ -52,7 +52,8 @@ describe('exactitude des KPI', () => {
     const t = await totals({ env: 'prod', period: '30d' }, p.start, p.end);
     const raw = await db.one<{ v: number }>(
       `SELECT COALESCE(SUM(${NET_REVENUE}),0) AS v FROM orders o
-        WHERE o.env = 'prod' AND o.created_at >= $1::date AND o.created_at < ($2::date + interval '1 day')`,
+        WHERE o.env = 'prod' AND o.status <> 'cancelled'
+          AND o.created_at >= $1::date AND o.created_at < ($2::date + interval '1 day')`,
       [p.start, p.end]);
     expect(Math.round(t.revenueNet * 100) / 100).toBe(Math.round(Number(raw?.v) * 100) / 100);
   });
@@ -63,7 +64,8 @@ describe('exactitude des KPI', () => {
     expect(t.grossProfit).toBe(Math.round((t.revenueNet - t.cogs) * 100) / 100);
     const raw = await db.one<{ v: number }>(
       `SELECT COALESCE(SUM(${GROSS_PROFIT}),0) AS v FROM orders o
-        WHERE o.env = 'prod' AND o.created_at >= $1::date AND o.created_at < ($2::date + interval '1 day')`,
+        WHERE o.env = 'prod' AND o.status <> 'cancelled'
+          AND o.created_at >= $1::date AND o.created_at < ($2::date + interval '1 day')`,
       [p.start, p.end]);
     expect(Math.abs(Number(raw?.v) - t.grossProfit)).toBeLessThan(0.5);
 
